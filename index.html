@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SysAdmin Sim" />
+  <title>SysAdmin &amp; M365 Interview Simulator — Nigel Moore</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Crect x='6' y='6' width='8.5' height='8.5' rx='2' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3Crect x='17.5' y='6' width='8.5' height='8.5' rx='2' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3Crect x='6' y='17.5' width='8.5' height='8.5' rx='2' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3Crect x='17.5' y='17.5' width='8.5' height='8.5' rx='2' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+</head>
+<body>
+  <div id="msal-popup-fastpath" style="display:none;min-height:100vh;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:15px;font-weight:600;color:#2563eb;">
+    Completing Microsoft sign-in&hellip;
+  </div>
+  <script>
+    (function () {
+      if (window.opener && window.opener !== window && /[?#](code|error|state)=/i.test(window.location.href)) {
+        window.__IS_MSAL_POPUP_CALLBACK__ = true;
+        document.write("<style>.app-shell{display:none!important}#msal-popup-fastpath{display:flex!important}</style>");
+      }
+    })();
+  </script>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="8" height="8" rx="1.5"/>
+              <rect x="13" y="3" width="8" height="8" rx="1.5"/>
+              <rect x="3" y="13" width="8" height="8" rx="1.5"/>
+              <rect x="13" y="13" width="8" height="8" rx="1.5"/>
+            </svg>
+          </div>
+          <div>
+            <h1>SysAdmin Sim</h1>
+            <p class="brand-sub">Entra ID &middot; Intune &middot; M365</p>
+          </div>
+        </div>
+
+        <button class="theme-toggle" id="theme-toggle" title="Toggle Light / Dark Mode" aria-label="Toggle Light / Dark Mode">
+          <span class="theme-icon" id="theme-icon"></span>
+        </button>
+      </div>
+
+      <nav class="nav" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-view="dashboard">
+          <span class="nav-icon" data-icon="dashboard"></span>
+          <span>Readiness Dashboard</span>
+        </button>
+        <button class="nav-btn" data-view="tickets">
+          <span class="nav-icon" data-icon="ticket"></span>
+          <span>Live Ticket Lab</span>
+          <span class="pill" id="nav-ticket-count">0/11</span>
+        </button>
+        <button class="nav-btn" data-view="interview">
+          <span class="nav-icon" data-icon="mic"></span>
+          <span>Mock Interview</span>
+          <span class="pill" id="nav-interview-count">0/13</span>
+        </button>
+        <button class="nav-btn" data-view="videos">
+          <span class="nav-icon" data-icon="video"></span>
+          <span>Video Academy</span>
+          <span class="pill" id="nav-video-count">0/8</span>
+        </button>
+        <button class="nav-btn" data-view="cheatsheet">
+          <span class="nav-icon" data-icon="bolt"></span>
+          <span>Cheat Sheet</span>
+        </button>
+        <button class="nav-btn" data-view="tenant">
+          <span class="nav-icon" data-icon="cloud-link"></span>
+          <span>Live Tenant Lab</span>
+          <span class="pill accent-pill">Graph</span>
+        </button>
+      </nav>
+
+      <div class="readiness-card">
+        <div class="readiness-header">
+          <span>Interview Readiness</span>
+          <strong id="sidebar-readiness-pct">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="sidebar-readiness-bar" style="width: 0%"></div>
+        </div>
+        <p class="readiness-note">Progress &amp; theme save automatically.</p>
+        <button class="reset-btn" id="reset-progress-btn">Reset Progress</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- DASHBOARD VIEW -->
+      <section class="view active" id="view-dashboard">
+        <header class="page-header">
+          <div>
+            <div class="eyebrow">Microsoft Cloud &amp; Remote IT Lab — Nigel Moore</div>
+            <h2>SysAdmin &amp; M365 Interactive Lab</h2>
+            <p class="subtitle">Hands-on Entra ID, Intune, Microsoft 365, and Microsoft Graph simulation workspace with incident triage, live tenant telemetry, and recruiter sandbox mode.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn primary" data-jump="tickets">
+              <span>Launch Ticket Lab</span>
+              <span class="btn-icon" data-icon="arrow-right"></span>
+            </button>
+            <button class="btn secondary" id="dashboard-demo-btn">
+              <span class="btn-icon" data-icon="sparkles"></span>
+              <span>Try Live Graph Demo</span>
+            </button>
+            <button class="btn secondary" data-jump="interview">Practice Interview</button>
+          </div>
+        </header>
+
+        <div class="kpi-grid">
+          <button type="button" class="kpi-card clickable" data-jump="tickets">
+            <div class="kpi-head">
+              <span class="kpi-label">Tickets Resolved</span>
+              <span class="kpi-icon entra" data-icon="ticket"></span>
+            </div>
+            <div class="kpi-value" id="kpi-tickets">0 / 11</div>
+            <span class="kpi-sub">Entra ID, Intune, M365 &amp; AI triage</span>
+          </button>
+          <button type="button" class="kpi-card clickable" data-jump="interview">
+            <div class="kpi-head">
+              <span class="kpi-label">Mock Questions</span>
+              <span class="kpi-icon intune" data-icon="mic"></span>
+            </div>
+            <div class="kpi-value" id="kpi-interviews">0 / 13</div>
+            <span class="kpi-sub">Scored against hiring rubrics</span>
+          </button>
+          <button type="button" class="kpi-card clickable" data-jump="videos">
+            <div class="kpi-head">
+              <span class="kpi-label">Videos Watched</span>
+              <span class="kpi-icon m365" data-icon="video"></span>
+            </div>
+            <div class="kpi-value" id="kpi-videos">0 / 8</div>
+            <span class="kpi-sub">Verified YouTube masterclasses</span>
+          </button>
+          <div class="kpi-card highlight">
+            <div class="kpi-head">
+              <span class="kpi-label">Overall Readiness</span>
+              <span class="kpi-icon ai" data-icon="award"></span>
+            </div>
+            <div class="kpi-value" id="kpi-readiness">0%</div>
+            <span class="kpi-sub" id="kpi-rank">Status: Warming Up</span>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-head">
+              <span class="pillar-icon entra" data-icon="shield"></span>
+              <span class="pillar-tag entra">Microsoft Entra ID</span>
+            </div>
+            <h3>Identity &amp; Access Management</h3>
+            <p>Master MFA enforcement, Conditional Access (blocking unrecognized countries &amp; non-compliant devices), and SaaS SSO for Salesforce &amp; ServiceNow.</p>
+            <button class="link-btn" data-jump="tickets">
+              <span>Run Entra ID Tickets</span>
+              <span class="inline-icon" data-icon="arrow-right"></span>
+            </button>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-head">
+              <span class="pillar-icon intune" data-icon="devices"></span>
+              <span class="pillar-tag intune">Microsoft Intune</span>
+            </div>
+            <h3>Endpoint &amp; App Management</h3>
+            <p>Practice Wipe vs. Retire on lost corporate phones, Windows Autopilot zero-touch enrollment, silent M365 app deployment, and compliance policies.</p>
+            <button class="link-btn" data-jump="tickets">
+              <span>Run Intune Tickets</span>
+              <span class="inline-icon" data-icon="arrow-right"></span>
+            </button>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-head">
+              <span class="pillar-icon m365" data-icon="cloud"></span>
+              <span class="pillar-tag m365">M365 Admin Center</span>
+            </div>
+            <h3>Service &amp; License Admin</h3>
+            <p>Walk through Day-1 Office 365 E5 onboarding, offboarding &amp; sign-in blocking, Outlook/Teams Service Health triage, and subscription billing.</p>
+            <button class="link-btn" data-jump="videos">
+              <span>Watch M365 Videos</span>
+              <span class="inline-icon" data-icon="arrow-right"></span>
+            </button>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-head">
+              <span class="pillar-icon ai" data-icon="sparkles"></span>
+              <span class="pillar-tag ai">AI Workflow Advantage</span>
+            </div>
+            <h3>Prompting &amp; Reusable AI Skills</h3>
+            <p>Turn your real-world AI prompting &amp; skill-based workflow automation experience into a standout, security-conscious interview differentiator.</p>
+            <button class="link-btn" data-jump="interview">
+              <span>Practice Your AI Pitch</span>
+              <span class="inline-icon" data-icon="arrow-right"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TICKET SIMULATOR VIEW -->
+      <section class="view" id="view-tickets">
+        <header class="page-header">
+          <div>
+            <div class="eyebrow">Simulated Microsoft Admin Consoles</div>
+            <h2>Live Ticket Lab</h2>
+            <p class="subtitle">Triage realistic remote IT incidents. Pick the right Microsoft portal, diagnostic step, and remediation — then lock in the interview soundbite.</p>
+          </div>
+          <div class="filter-bar" id="ticket-filters">
+            <button class="chip active" data-filter="all" id="ticket-filter-all">All (11)</button>
+            <button class="chip" data-filter="Entra ID">Entra ID</button>
+            <button class="chip" data-filter="Intune">Intune</button>
+            <button class="chip" data-filter="M365 Admin">M365 Admin</button>
+            <button class="chip" data-filter="AI Workflow">AI Workflow</button>
+          </div>
+        </header>
+
+        <div id="live-tickets-banner" class="tenant-banner info" style="display:none;margin-bottom:16px;"></div>
+
+        <div class="split-layout">
+          <div class="ticket-list" id="ticket-list"></div>
+          <div class="ticket-workspace" id="ticket-workspace">
+            <div class="empty-state">Select a ticket on the left to open the simulated admin console.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOCK INTERVIEW VIEW -->
+      <section class="view" id="view-interview">
+        <header class="page-header">
+          <div>
+            <div class="eyebrow">Timed Answer Practice &amp; Rubric Grading</div>
+            <h2>Interactive Mock Interview Coach</h2>
+            <p class="subtitle">Rehearse real Tier 1&ndash;2 IT Support &amp; Remote SysAdmin questions. Score your coverage against hiring-manager rubrics and compare with your personalized model answer.</p>
+          </div>
+          <div class="timer-box">
+            <span class="inline-icon" data-icon="clock"></span>
+            <span class="timer-label">Timer</span>
+            <span class="timer-display" id="timer-display">02:00</span>
+            <button class="btn small secondary" id="timer-toggle">Start</button>
+            <button class="btn small ghost" id="timer-reset">Reset</button>
+          </div>
+        </header>
+
+        <div class="split-layout">
+          <div class="question-list" id="question-list"></div>
+          <div class="interview-workspace" id="interview-workspace"></div>
+        </div>
+      </section>
+
+      <!-- VIDEO CURRICULUM VIEW -->
+      <section class="view" id="view-videos">
+        <header class="page-header">
+          <div>
+            <div class="eyebrow">Curated YouTube Masterclasses</div>
+            <h2>Video Academy</h2>
+            <p class="subtitle">Verified tutorials covering Entra ID Conditional Access, Intune MDM &amp; Remote Wipe, M365 Admin Center, and IT Interview Q&amp;A.</p>
+          </div>
+          <div class="filter-bar" id="video-filters">
+            <button class="chip active" data-vfilter="all">All Tracks (8)</button>
+            <button class="chip" data-vfilter="Entra ID">Entra ID</button>
+            <button class="chip" data-vfilter="Intune">Intune</button>
+            <button class="chip" data-vfilter="M365 Admin">M365 Admin</button>
+            <button class="chip" data-vfilter="Interview Prep">Interview Prep</button>
+          </div>
+        </header>
+
+        <div class="video-player-panel" id="video-player-panel">
+          <div class="video-embed-wrap">
+            <iframe id="yt-iframe" src="" title="Curriculum Video Player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="video-meta">
+            <div class="video-meta-top">
+              <span class="pillar-tag" id="active-video-track">Track</span>
+              <a id="active-video-ext" href="#" target="_blank" rel="noopener noreferrer" class="ext-link">
+                <span>Open on YouTube</span>
+                <span class="inline-icon" data-icon="external"></span>
+              </a>
+            </div>
+            <h3 id="active-video-title">Select a video below</h3>
+            <p id="active-video-desc"></p>
+            <div class="video-takeaways">
+              <strong>Key Interview Takeaways</strong>
+              <ul id="active-video-takeaways"></ul>
+            </div>
+            <button class="btn primary" id="toggle-watched-btn">Mark as Watched</button>
+          </div>
+        </div>
+
+        <div class="video-grid" id="video-grid"></div>
+      </section>
+
+      <!-- CHEAT SHEET VIEW -->
+      <section class="view" id="view-cheatsheet">
+        <header class="page-header">
+          <div>
+            <div class="eyebrow">Pre-Call Rapid Review</div>
+            <h2>Interview Cheat Sheet</h2>
+            <p class="subtitle">Keep this open 15 minutes before any phone screen or Zoom technical interview.</p>
+          </div>
+        </header>
+
+        <div class="cheat-grid">
+          <div class="cheat-card">
+            <div class="cheat-head">
+              <span class="pillar-icon intune" data-icon="devices"></span>
+              <h3>1. Intune Remote Actions: Wipe vs. Retire vs. Fresh Start</h3>
+            </div>
+            <table class="cheat-table">
+              <thead>
+                <tr><th>Action</th><th>What It Removes</th><th>When to Say It</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Retire</strong></td><td>Company data, managed apps &amp; policies ONLY (keeps personal photos/apps)</td><td>BYOD employee leaves or switches phones.</td></tr>
+                <tr><td><strong>Wipe</strong></td><td>Factory resets entire device (all corporate &amp; personal data)</td><td>Lost or stolen corporate-owned iPhone or Windows laptop.</td></tr>
+                <tr><td><strong>Fresh Start</strong></td><td>Removes OEM bloatware &amp; apps, reinstalls clean Windows (can keep user data)</td><td>Refreshing a slow corporate Windows PC without full re-imaging.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="cheat-card">
+            <div class="cheat-head">
+              <span class="pillar-icon entra" data-icon="shield"></span>
+              <h3>2. Entra ID: MFA vs. SSO vs. Conditional Access</h3>
+            </div>
+            <ul class="cheat-list">
+              <li><strong>SSO (Single Sign-On):</strong> One corporate Entra ID login unlocks third-party SaaS apps (Salesforce, ServiceNow) via SAML/OIDC &mdash; reduces password fatigue &amp; makes offboarding instant.</li>
+              <li><strong>MFA (Multi-Factor Authentication):</strong> Requires something you know (password) + something you have (Microsoft Authenticator / FIDO2 key).</li>
+              <li><strong>Conditional Access:</strong> The <em>"If-Then"</em> Zero Trust engine (e.g., <em>IF</em> user signs in from an unrecognized country or non-compliant Intune device, <em>THEN</em> block access or require MFA). Always test with <strong>Report-only mode</strong> and the <strong>What If</strong> tool first.</li>
+            </ul>
+          </div>
+
+          <div class="cheat-card">
+            <div class="cheat-head">
+              <span class="pillar-icon m365" data-icon="cloud"></span>
+              <h3>3. M365 Admin Center: Onboarding &amp; Outage Triage</h3>
+            </div>
+            <ul class="cheat-list">
+              <li><strong>Onboarding:</strong> Create user in M365 Admin / Entra ID &rarr; Assign <strong>Office 365 E3/E5</strong> license &rarr; Add to department security groups &rarr; Verify MFA &amp; Intune compliance.</li>
+              <li><strong>Offboarding:</strong> <strong>Block sign-in</strong> immediately &rarr; <strong>Revoke active sessions</strong> &rarr; Reset password &rarr; Convert mailbox to <strong>Shared Mailbox</strong> (reclaims paid license) &rarr; Wipe corporate device.</li>
+              <li><strong>Outage Triage:</strong> When multiple users report Outlook or Teams issues, check <strong>M365 Admin Center &rarr; Health &rarr; Service Health</strong> first before troubleshooting one laptop.</li>
+            </ul>
+          </div>
+
+          <div class="cheat-card">
+            <div class="cheat-head">
+              <span class="pillar-icon ai" data-icon="sparkles"></span>
+              <h3>4. Pitching Your AI Prompting &amp; Workflow Skills</h3>
+            </div>
+            <p class="cheat-quote">"Beyond handling day-to-day Entra ID, Intune, and M365 tickets, I build reusable AI skills and structured prompts to streamline repetitive IT workflows &mdash; like drafting clean KB articles, summarizing escalation handoffs, and organizing troubleshooting checklists &mdash; while always keeping company data secure and verifying every output before acting."</p>
+            <p class="cheat-tip"><strong>Security Signal:</strong> Always emphasize <em>never pasting sensitive PII, passwords, or tenant tokens into public AI tools</em> &mdash; hiring managers love pairing AI speed with security discipline.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIVE TENANT LAB (MICROSOFT GRAPH) VIEW -->
+      <section class="view" id="view-tenant">
+        <header class="page-header">
+          <div>
+            <div class="eyebrow">Real Microsoft Practice Tenant Integration</div>
+            <div class="tenant-title-row">
+              <h2>Live Entra ID / Microsoft Graph Lab</h2>
+              <span class="tenant-status-pill disconnected" id="tenant-status-pill">
+                <span class="status-dot"></span>
+                <span id="tenant-status-text">Disconnected</span>
+              </span>
+            </div>
+            <p class="subtitle">Connect your real Microsoft Entra ID / M365 Developer practice tenant using official OAuth 2.0 (MSAL.js + Microsoft Graph) to generate dynamic tickets from your real users/devices and verify real hands-on portal labs.</p>
+          </div>
+          <div class="header-actions tenant-auth-actions">
+            <button class="btn primary" id="demo-tenant-btn">
+              <span class="btn-icon" data-icon="sparkles"></span>
+              <span>Try Demo Tenant (No Sign-In)</span>
+            </button>
+            <button class="btn secondary" id="msal-login-redirect">
+              <span class="btn-icon" data-icon="cloud-link"></span>
+              <span>Sign In with Microsoft (Redirect)</span>
+            </button>
+            <button class="btn secondary" id="msal-login-popup">Sign In (Popup)</button>
+            <button class="btn secondary" id="msal-consent-all" style="display:none;">Grant Additional Graph Scopes</button>
+            <button class="btn secondary" id="graph-refresh" style="display:none;">Refresh Tenant Data</button>
+            <button class="btn ghost" id="msal-clear-cache">Clear Auth Lock</button>
+            <button class="btn ghost" id="msal-logout" style="display:none;">Sign Out</button>
+          </div>
+        </header>
+
+        <div id="tenant-auth-banner" class="tenant-banner" style="display:none;"></div>
+
+        <!-- Live Tenant Telemetry Strip -->
+        <div class="kpi-grid tenant-snapshot" id="tenant-snapshot">
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Signed-In Admin &amp; Org</span>
+              <span class="kpi-icon entra" data-icon="shield"></span>
+            </div>
+            <div class="kpi-value tenant-kpi-val" id="snap-org-val">Not Connected</div>
+            <span class="kpi-sub" id="snap-org-sub">Sign in with your practice tenant admin</span>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Entra ID Users</span>
+              <span class="kpi-icon intune" data-icon="ticket"></span>
+            </div>
+            <div class="kpi-value tenant-kpi-val" id="snap-users-val">&mdash;</div>
+            <span class="kpi-sub" id="snap-users-sub">Active / blocked / licensed breakdown</span>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Intune Managed Devices</span>
+              <span class="kpi-icon m365" data-icon="devices"></span>
+            </div>
+            <div class="kpi-value tenant-kpi-val" id="snap-devices-val">&mdash;</div>
+            <span class="kpi-sub" id="snap-devices-sub">Total &amp; compliance status</span>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">CA Policies &amp; Health</span>
+              <span class="kpi-icon ai" data-icon="cloud"></span>
+            </div>
+            <div class="kpi-value tenant-kpi-val" id="snap-policy-val">&mdash;</div>
+            <span class="kpi-sub" id="snap-policy-sub">Conditional Access &amp; M365 Service Health</span>
+          </div>
+        </div>
+
+        <!-- Dynamic Ticket Generator Banner Card -->
+        <div class="cheat-card live-generator-card" style="margin-bottom:20px;">
+          <div class="generator-row">
+            <div>
+              <div class="cheat-head" style="margin-bottom:6px;">
+                <span class="pillar-icon ai" data-icon="sparkles"></span>
+                <h3>Dynamic Real-Tenant Ticket Generator</h3>
+              </div>
+              <p class="subtitle" id="live-tickets-status">Connect your tenant to build interactive troubleshooting tickets populated with your real Entra users, Intune devices, Conditional Access policies, and Service Health status.</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn primary" id="generate-live-tickets-btn" disabled>Generate Live Tickets</button>
+              <button class="btn secondary" id="jump-live-tickets-btn" style="display:none;" data-jump="tickets">Open Live Ticket Lab</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hands-On Real-Tenant Mission Validator -->
+        <div class="missions-section" style="margin-bottom:22px;">
+          <div class="missions-header">
+            <div>
+              <h3 style="margin:0 0 4px;font-size:18px;">Hands-On Portal Mission Validator</h3>
+              <p class="subtitle">Perform these real tasks inside <code>entra.microsoft.com</code>, <code>admin.microsoft.com</code>, or <code>intune.microsoft.com</code>, then click <strong>Verify Against My Tenant</strong> to grade your live configuration.</p>
+            </div>
+            <span class="pill" id="missions-verified-pill">0/5 Verified</span>
+          </div>
+          <div class="missions-grid" id="live-missions-grid"></div>
+        </div>
+
+        <!-- Setup Guide & Config -->
+        <div class="cheat-grid">
+          <div class="cheat-card">
+            <div class="cheat-head">
+              <span class="pillar-icon entra" data-icon="cloud-link"></span>
+              <h3>App Registration &amp; Chrome Session Guide</h3>
+            </div>
+            <ul class="cheat-list">
+              <li><strong>Step 1 (SPA Redirect URI):</strong> Register a Single-Page Application (SPA) at <code>entra.microsoft.com</code> with Redirect URI matching this app&rsquo;s URL (e.g. <code>http://localhost:8765</code> or your hosted GitHub Pages URL).</li>
+              <li><strong>Step 2 (Graph Delegated Scopes):</strong> Add <code>User.Read</code>, <code>User.Read.All</code>, <code>Group.Read.All</code>, <code>Policy.Read.All</code>, <code>AuditLog.Read.All</code>, <code>DeviceManagementManagedDevices.Read.All</code>, and <code>ServiceHealth.Read.All</code>, then click <strong>Grant admin consent</strong>.</li>
+              <li><strong>Step 3 (Zero-Login Sandbox or Chrome):</strong> Recruiters &amp; interviewers can click <strong>Try Demo Tenant (No Sign-In)</strong> above to explore sample Microsoft Graph data safely. Or use <strong>Copy Chrome Link</strong> to connect your own Entra ID admin session in Google Chrome.</li>
+            </ul>
+          </div>
+
+          <div class="cheat-card">
+            <div class="cheat-head">
+              <span class="pillar-icon ai" data-icon="terminal"></span>
+              <h3>Practice Tenant Config (Saved Locally)</h3>
+            </div>
+            <p class="subtitle" style="margin-bottom:14px;">Your Tenant ID and Client ID stay strictly in your browser&rsquo;s <code>localStorage</code>. Zero client secrets or passwords are stored.</p>
+            <div class="form-stack">
+              <label class="field-label">
+                <span>1. Directory (tenant) ID (from Entra Admin Center -&gt; Overview)</span>
+                <input type="text" id="cfg-tenant-id" class="text-input" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
+              </label>
+              <label class="field-label">
+                <span>2. Application (client) ID (top GUID in App registrations -&gt; Overview)</span>
+                <input type="text" id="cfg-client-id" class="text-input" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
+              </label>
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                <button class="btn primary" id="save-tenant-cfg">Save Lab Config</button>
+                <button class="btn secondary" id="swap-tenant-ids">Swap IDs</button>
+                <button class="btn secondary" id="copy-chrome-link">
+                  <span class="btn-icon" data-icon="copy"></span>
+                  <span>Copy Chrome Link</span>
+                </button>
+                <span id="tenant-cfg-status" class="cfg-status"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="vendor/msal-browser.min.js"></script>
+  <script src="app.js?v=11"></script>
+</body>
+</html>
