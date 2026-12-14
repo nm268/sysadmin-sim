@@ -332,102 +332,6 @@ const TICKETS = [
     ],
     explanation: "Hiring managers LOVE candidates who combine AI workflow productivity with strict security hygiene (no PII/secrets leaked) and human-in-the-loop verification.",
     soundbite: "\"I use structured AI prompts and reusable workflow skills to turn sanitized troubleshooting notes into crisp Tier-3 escalations and KB articles—always redacting PII/secrets and verifying every technical step myself.\""
-  },
-  {
-    id: "t9",
-    code: "PALM-201",
-    category: "Entra ID",
-    portalUrl: "security.microsoft.com / Incidents & entra.microsoft.com / Sign-in logs",
-    priority: "Critical",
-    title: "Palmiq L2 MSP: Suspected BEC & Defender XDR / Purview DLP Alert",
-    reporter: "Regulated Client SOC Escalation (CMMC / NIST)",
-    summary: "Microsoft Defender XDR flagged anomalous impossible-travel logins followed by external mailbox forwarding and a Purview DLP alert on a client finance account.",
-    steps: [
-      {
-        q: "1. What is your IMMEDIATE L2 containment sequence in Entra ID and Exchange Online?",
-        options: [
-          "Revoke all Entra ID refresh sessions, reset password, inspect Entra Sign-in logs, and check/remove malicious Exchange Inbox forwarding rules or rogue OAuth consents",
-          "Wait 24 hours to see if the user reports anything wrong",
-          "Delete the user's mailbox and disable Purview DLP"
-        ],
-        answer: 0
-      },
-      {
-        q: "2. How do Microsoft Purview DLP and Sensitivity Labels prevent unauthorized CUI/PII exfiltration for NIST 800-171 & CMMC clients?",
-        options: [
-          "By allowing every user Global Administrator permissions by default",
-          "By classifying/encrypting sensitive files with Sensitivity Labels and enforcing Purview DLP policies to block or audit external sharing across M365 & endpoints",
-          "By turning off MFA for external guests"
-        ],
-        answer: 1
-      }
-    ],
-    explanation: "In an MSP/SOC L2 escalation, BEC containment requires revoking refresh tokens, resetting credentials, checking Entra sign-in logs, and auditing Inbox rules. Purview DLP + Sensitivity Labels + least privilege keep NIST/CMMC environments protected.",
-    soundbite: "\"On a Defender XDR BEC alert, I contain first—revoking Entra sessions, resetting credentials, auditing sign-in logs, and clearing malicious Inbox forwarding rules—while relying on Purview DLP and Sensitivity Labels to keep CUI/PII protected.\""
-  },
-  {
-    id: "t10",
-    code: "PALM-202",
-    category: "Intune",
-    portalUrl: "portal.azure.com / Azure Virtual Desktop & intune.microsoft.com",
-    priority: "High",
-    title: "Palmiq L2 MSP: Hybrid Entra Join Failure & AVD Session Host Triage",
-    reporter: "Client Engineering Team (L1 Escalation)",
-    summary: "A hybrid-joined Windows laptop is failing Conditional Access, and another remote user reports getting a temporary profile or sign-in failure on Azure Virtual Desktop (AVD).",
-    steps: [
-      {
-        q: "1. Which command on the Windows laptop verifies Hybrid Entra Join state and Primary Refresh Token (PRT) health?",
-        options: [
-          "dsregcmd /status (check AzureAdJoined, DomainJoined, and AzureAdPrt) plus Intune Device compliance",
-          "net user administrator /active:yes",
-          "format c: /fs:ntfs"
-        ],
-        answer: 0
-      },
-      {
-        q: "2. When an AVD user logs in and hits a blank temporary profile or connection failure, what do you inspect FIRST?",
-        options: [
-          "Check AVD Host Pool / Session Host health (ensure hosts aren't in Drain Mode or unavailable) and inspect FSLogix profile container storage/stale .VHDX locks",
-          "Re-register the entire M365 tenant",
-          "Uninstall Microsoft Teams from every client workstation"
-        ],
-        answer: 0
-      }
-    ],
-    explanation: "dsregcmd /status quickly isolates Hybrid Entra Join and PRT issues alongside Intune compliance (BitLocker/OS patch). For AVD, most login and profile issues trace back to Session Host availability/Drain Mode or FSLogix profile container locks/capacity.",
-    soundbite: "\"For hybrid Windows auth issues I start with dsregcmd /status and Intune compliance; for AVD profile issues I check Host Pool session health and Drain Mode, then verify FSLogix VHDX storage and stale locks.\""
-  },
-  {
-    id: "t11",
-    code: "PALM-203",
-    category: "M365 Admin",
-    portalUrl: "psa.msp.internal / Tickets & graph.microsoft.com / v1.0",
-    priority: "Medium",
-    title: "Palmiq L2 MSP: Multi-Tenant Graph API / PowerShell Audit & PSA Escalation",
-    reporter: "Palmiq Service Delivery Lead",
-    summary: "A client onboarding audit needs a quick inventory of unlicensed/blocked accounts and MFA status across 120 users, plus clean L2->L3 handoff documentation for an upstream Fortinet firewall issue.",
-    steps: [
-      {
-        q: "1. What is the safest way to run a PowerShell / Microsoft Graph API audit (`Get-MgUser` / `/v1.0/users`) in an MSP environment?",
-        options: [
-          "Verify you are connected to the exact target client tenant ID, run read-only `GET` queries first, and validate target scope before any write changes",
-          "Run bulk `Remove-MgUser` scripts across all partner tenants simultaneously",
-          "Share your Partner Admin credentials in a plain-text ticket note"
-        ],
-        answer: 0
-      },
-      {
-        q: "2. What makes an L2 PSA escalation note and SOP update genuinely useful to L3 / L5 engineers?",
-        options: [
-          "Only writing 'Escalating to L3, firewall broken'",
-          "Meticulous PSA documentation: affected scope, root-cause hypothesis, exact diagnostic outputs (nslookup / Test-NetConnection / Entra correlation IDs), steps tested, and SOP updates",
-          "Closing the ticket as Resolved without contacting the client"
-        ],
-        answer: 1
-      }
-    ],
-    explanation: "MSP L2 engineers protect multi-tenant safety by verifying tenant context and using read-only Graph/PowerShell audits first, while thorough PSA documentation prevents L3/network engineers from repeating basic triage.",
-    soundbite: "\"In a multi-tenant MSP, I always confirm tenant context and run read-only PowerShell or Graph API queries before modifying anything, and I document exact diagnostics and root-cause findings in the PSA so escalations move fast.\""
   }
 ];
 
@@ -521,33 +425,6 @@ const INTERVIEW_QUESTIONS = [
     keywords: ["calm", "listen", "empathy", "plain", "jargon", "resolved", "follow up"],
     hint: "Empathy first, plain non-jargon language, step-by-step guidance, and confirming everything works before closing.",
     modelAnswer: "In both my remote K-12 contractor work and high-volume customer roles, I've worked with users who were stressed because a technical glitch was blocking their workday. My approach is always to stay calm, acknowledge their frustration first, and avoid heavy technical jargon. I walk them through one clear step at a time—using screen share when helpful—explain what caused the issue in plain English, confirm everything works end-to-end before wrapping up, and document the fix so they feel supported rather than rushed."
-  },
-  {
-    id: "q11",
-    category: "Entra ID",
-    title: "Palmiq L2: How do you investigate a Defender XDR / BEC alert and support NIST or CMMC compliance in M365?",
-    prompt: "Walk through immediate compromised-account containment, log review, and Microsoft Purview DLP / Sensitivity Labels.",
-    keywords: ["revoke", "sign-in logs", "inbox rules", "mfa", "purview", "dlp", "least privilege", "nist", "cmmc"],
-    hint: "Containment first: revoke refresh sessions, reset password, require MFA re-registration, check Entra sign-in logs and Exchange Inbox forwarding rules; then explain Purview DLP, Sensitivity Labels, and least-privilege controls for NIST/CMMC.",
-    modelAnswer: "First I contain the incident in Entra ID by revoking all active refresh sessions, resetting the password, requiring MFA re-registration, and checking Entra sign-in logs for suspicious IPs or legacy auth. Next, in Defender XDR and Exchange Online I inspect and remove malicious Inbox forwarding rules and rogue OAuth app grants, then check sent items. To protect regulated NIST 800-171 and CMMC environments long term, I enforce least-privilege access, Conditional Access with MFA, and Microsoft Purview Sensitivity Labels plus DLP policies to stop sensitive CUI or PII from leaving the tenant."
-  },
-  {
-    id: "q12",
-    category: "Intune",
-    title: "Palmiq L2: How would you troubleshoot Hybrid Entra Join, BitLocker, or an Azure Virtual Desktop (AVD) login issue?",
-    prompt: "Cover dsregcmd /status, Intune compliance checks, and AVD host pool / FSLogix container triage.",
-    keywords: ["dsregcmd", "hybrid", "intune", "bitlocker", "avd", "host pool", "fslogix", "compliance"],
-    hint: "Mention dsregcmd /status (DomainJoined, AzureAdJoined, AzureAdPrt), Intune Device Compliance (BitLocker/OS version), and AVD Host Pool health, Drain Mode, and FSLogix VHDX profile locks.",
-    modelAnswer: "For Hybrid Entra Join or workstation compliance issues, I run dsregcmd /status on the endpoint to confirm AzureAdJoined, DomainJoined, and AzureAdPrt are healthy, then inspect Intune Device Compliance to verify BitLocker escrow, Defender health, or OS patch level. On Azure Virtual Desktop (AVD), I check Entra sign-in logs and verify the Host Pool has healthy available session hosts not stuck in Drain Mode; if a user hits a temporary profile error, I inspect FSLogix VHDX profile container storage for capacity limits or stale session locks."
-  },
-  {
-    id: "q13",
-    category: "M365 Admin",
-    title: "Palmiq L2: How do you handle escalated L2 MSP tickets, PSA documentation, and PowerShell/Graph API automation?",
-    prompt: "Show multi-tenant discipline, root-cause analysis (RCA), SOP ownership, and safe scripting.",
-    keywords: ["msp", "psa", "rca", "sop", "powershell", "graph", "escalate", "sla"],
-    hint: "Discuss L1-to-L2 ownership, root-cause analysis, meticulous PSA notes and SOP updates, and verifying target tenant context with read-only PowerShell/Graph API checks first.",
-    modelAnswer: "In an MSP L2 role, I own escalated tickets end-to-end by confirming scope and SLA urgency, reviewing logs to find the true root cause rather than just rebooting, and keeping meticulous PSA notes so L1 can solve repeat issues and L3 gets clean handoffs with correlation IDs and steps already tested. I also update internal SOPs after resolving recurring gaps. When auditing tenants with PowerShell or Microsoft Graph API—which I actively practice in my live Entra lab—I confirm exact customer tenant context first and run read-only queries before making scoped changes."
   }
 ];
 

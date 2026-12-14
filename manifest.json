@@ -1,0 +1,17 @@
+{
+  "name": "SysAdmin Sim",
+  "short_name": "SysAdmin Sim",
+  "description": "Microsoft Entra ID, Intune & M365 Interactive Interview & Lab Simulator",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090e1a",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

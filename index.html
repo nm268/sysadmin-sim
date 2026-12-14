@@ -7,6 +7,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SysAdmin Sim" />
   <title>SysAdmin &amp; M365 Interview Simulator — Nigel Moore</title>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Crect x='6' y='6' width='8.5' height='8.5' rx='2' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3Crect x='17.5' y='6' width='8.5' height='8.5' rx='2' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3Crect x='6' y='17.5' width='8.5' height='8.5' rx='2' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3Crect x='17.5' y='17.5' width='8.5' height='8.5' rx='2' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css?v=5" />
 </head>
@@ -54,12 +56,12 @@
         <button class="nav-btn" data-view="tickets">
           <span class="nav-icon" data-icon="ticket"></span>
           <span>Live Ticket Lab</span>
-          <span class="pill" id="nav-ticket-count">0/11</span>
+          <span class="pill" id="nav-ticket-count">0/8</span>
         </button>
         <button class="nav-btn" data-view="interview">
           <span class="nav-icon" data-icon="mic"></span>
           <span>Mock Interview</span>
-          <span class="pill" id="nav-interview-count">0/13</span>
+          <span class="pill" id="nav-interview-count">0/10</span>
         </button>
         <button class="nav-btn" data-view="videos">
           <span class="nav-icon" data-icon="video"></span>
@@ -119,7 +121,7 @@
               <span class="kpi-label">Tickets Resolved</span>
               <span class="kpi-icon entra" data-icon="ticket"></span>
             </div>
-            <div class="kpi-value" id="kpi-tickets">0 / 11</div>
+            <div class="kpi-value" id="kpi-tickets">0 / 8</div>
             <span class="kpi-sub">Entra ID, Intune, M365 &amp; AI triage</span>
           </button>
           <button type="button" class="kpi-card clickable" data-jump="interview">
@@ -127,7 +129,7 @@
               <span class="kpi-label">Mock Questions</span>
               <span class="kpi-icon intune" data-icon="mic"></span>
             </div>
-            <div class="kpi-value" id="kpi-interviews">0 / 13</div>
+            <div class="kpi-value" id="kpi-interviews">0 / 10</div>
             <span class="kpi-sub">Scored against hiring rubrics</span>
           </button>
           <button type="button" class="kpi-card clickable" data-jump="videos">
@@ -209,7 +211,7 @@
             <p class="subtitle">Triage realistic remote IT incidents. Pick the right Microsoft portal, diagnostic step, and remediation — then lock in the interview soundbite.</p>
           </div>
           <div class="filter-bar" id="ticket-filters">
-            <button class="chip active" data-filter="all" id="ticket-filter-all">All (11)</button>
+            <button class="chip active" data-filter="all" id="ticket-filter-all">All (8)</button>
             <button class="chip" data-filter="Entra ID">Entra ID</button>
             <button class="chip" data-filter="Intune">Intune</button>
             <button class="chip" data-filter="M365 Admin">M365 Admin</button>
@@ -499,6 +501,6 @@
   </div>
 
   <script src="vendor/msal-browser.min.js"></script>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

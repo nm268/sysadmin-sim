@@ -24,8 +24,8 @@ bash ios/sync_webapp.sh
 
 ## Modules & Features
 1. **Readiness Dashboard** — Clickable progress cards (`localStorage` persisted), Light/Dark theme toggle, and custom inline SVG icons.
-2. **Live Ticket Lab (11 Scenarios + Dynamic Live Tickets)** — Entra ID Error 53003 Conditional Access, Intune Stolen Corporate iPhone Wipe + Entra Revoke Sessions, M365 Service Health Outage Triage, Day-1 E5 Onboarding, Silent App Deployment Failures, MFA Phone Replacement, Non-Compliant Device Remediation, AI Workflow Escalations, MSP L2 Defender XDR / Purview DLP, Hybrid Entra Join + AVD FSLogix triage, PowerShell / Graph API audits, plus dynamic tickets generated from Microsoft Graph or Demo Sandbox data.
-3. **Mock Interview Coach (13 Questions + 2-Min Timer)** — Keyword rubric scoring, coach hints, and personalized model answers.
+2. **Live Ticket Lab (8 Scenarios + Dynamic Live Tickets)** — Entra ID Error 53003 Conditional Access, Intune Stolen Corporate iPhone Wipe + Entra Revoke Sessions, M365 Service Health Outage Triage, Day-1 E5 Onboarding, Silent App Deployment Failures, MFA Phone Replacement, Non-Compliant Device Remediation, AI Workflow Escalations, plus dynamic tickets generated from Microsoft Graph or Demo Sandbox data.
+3. **Mock Interview Coach (10 Questions + 2-Min Timer)** — Keyword rubric scoring, coach hints, and personalized model answers.
 4. **Curated Video Academy (8 Verified YouTube Tutorials)** — Embedded player + interview takeaways across Entra ID, Intune, and M365 Admin Center.
 5. **Rapid-Fire Interview Cheat Sheet** — Wipe vs. Retire vs. Fresh Start, MFA vs. SSO vs. Conditional Access, Onboarding/Offboarding checklists, and AI workflow hygiene.
 6. **Live Tenant Lab (Recruiter Demo Sandbox + MSAL.js Microsoft Graph)** — Zero-credential 1-click **Recruiter Demo Mode** alongside BYO Entra ID OAuth 2.0 (`User.Read`, `User.Read.All`, `Group.Read.All`, `Policy.Read.All`, `DeviceManagementManagedDevices.Read.All`, `AuditLog.Read.All`, `ServiceHealth.Read.All`).
